@@ -43,22 +43,13 @@
   #startOverlay h1 { color: #d4af37; font-family: 'B Titr', Tahoma; font-size: 65px; text-shadow: 0 0 30px rgba(212, 175, 55, 0.4); margin-bottom: 20px; }
   #startOverlay p { font-size: 22px; color: #a0a0a0; font-weight: bold; }
 
-  /* ===== شمارنده ===== */
-  #countdownContainer {
-    position: fixed; top: 20px; right: 20px;
-    background: rgba(15, 15, 15, 0.85); backdrop-filter: blur(10px);
-    border: 1px solid #d4af37; border-radius: 10px;
-    padding: 10px 20px; z-index: 15; font-family: 'B Titr', Tahoma; text-align: center;
-  }
-  #countdownContainer .title { font-size: 14px; color: #d4af37; margin-bottom: 5px; }
-  #countdownContainer .timer { font-size: 24px; color: #fff; direction: ltr; }
-
   /* ===== متن بالای صفحه ===== */
   #topText {
     position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
     font-family: 'B Titr', Tahoma; font-size: 55px; font-weight: bold; color: #ffffff;
     text-shadow: 0 0 25px rgba(255, 255, 255, 0.2); z-index: 10;
     display: flex; align-items: center; justify-content: center;
+    white-space: nowrap;
   }
   #topText .cursor { display: inline-block; width: 4px; height: 1em; background: #d4af37; margin-right: 8px; animation: blink 0.8s infinite; vertical-align: middle; }
   @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
@@ -104,11 +95,18 @@
   #radioPlayer .track-info { font-size: 16px; font-weight: bold; color: #e0e0e0; min-width: 100px; }
   #radioPlayer input[type=range] { width: 100px; accent-color: #d4af37; cursor: pointer; }
 
-  /* ===== کاغذرنگی ===== */
-  .confetti {
-    position: fixed; width: 10px; height: 10px;
-    z-index: 999; pointer-events: none; top: -20px; border-radius: 50%;
+  /* ===== شمارنده ===== */
+  #countdownContainer {
+    position: fixed; top: 20px; right: 20px;
+    background: rgba(15, 15, 15, 0.85); backdrop-filter: blur(10px);
+    border: 1px solid #d4af37; border-radius: 10px;
+    padding: 10px 20px; z-index: 15; font-family: 'B Titr', Tahoma; text-align: center;
   }
+  #countdownContainer .title { font-size: 14px; color: #d4af37; margin-bottom: 5px; }
+  #countdownContainer .timer { font-size: 24px; color: #fff; direction: ltr; }
+
+  /* ===== کاغذرنگی ===== */
+  .confetti { position: fixed; width: 10px; height: 10px; z-index: 999; pointer-events: none; top: -20px; border-radius: 50%; }
   @keyframes fall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
 
   /* ===== پنجره‌ها ===== */
@@ -142,55 +140,52 @@
   #closeBtn { position: fixed; top: 20px; left: 20px; padding: 10px 25px; font-size: 18px; font-weight: bold; color: #fff; background: #222; border: 1px solid #555; border-radius: 8px; cursor: pointer; z-index: 30; display: none; }
   #closeBtn.active { display: block; }
 
-  /* ===== ریسپانسیو (برای گوشی) ===== */
+  /* ========================================================= */
+  /* ===== چیدمان اختصاصی برای گوشی (کاملاً طبق درخواست شما) ===== */
+  /* ========================================================= */
   @media (max-width: 768px) {
-    /* صفحه شروع */
-    #startOverlay h1 { font-size: 35px; }
-    #startOverlay p { font-size: 16px; }
+    /* شروع */
+    #startOverlay h1 { font-size: 40px; }
     
     /* متن بالای صفحه */
-    #topText { font-size: 30px; top: 10px; width: 100%; text-align: center; white-space: normal; padding: 0 10px; }
+    #topText { font-size: 32px; top: 15px; width: 100%; text-align: center; white-space: normal; padding: 0 10px; line-height: 1.2; }
     
-    /* شمارنده و مدال */
-    #countdownContainer { top: 60px; right: 10px; padding: 5px 10px; }
-    #countdownContainer .timer { font-size: 16px; }
-    #badgeContainer { top: 110px; font-size: 14px; padding: 5px 15px; }
-    
-    /* ردیف پایین (رادیو و دکمه‌ها) */
-    #dadBtn { 
-      bottom: 120px; 
-      left: 50%; 
-      transform: translateX(-50%); 
-      padding: 12px 20px; 
-      font-size: 16px; 
-      width: 80%; 
-      text-align: center;
-    }
-    #dadBtn:hover { transform: translateX(-50%); }
-    
-    #galBtn { left: 10px; bottom: 20px; padding: 12px 15px; font-size: 14px; width: 30%; text-align: center; }
-    #dateBtn { right: 10px; bottom: 20px; padding: 12px 15px; font-size: 14px; width: 30%; text-align: center; }
-    
+    /* مدال (زیر متن) */
+    #badgeContainer { top: 80px; font-size: 15px; padding: 5px 15px; }
+    #badgeContainer span { font-size: 18px; margin-right: 5px; }
+
+    /* ستون دکمه‌ها (سمت چپ) */
+    .btn { padding: 12px 20px; font-size: 15px; width: 55%; text-align: center; border-radius: 8px; }
+    #galBtn { left: 15px; top: 130px; bottom: auto; transform: none; }
+    #dateBtn { left: 15px; top: 190px; right: auto; bottom: auto; transform: none; }
+    #dadBtn { left: 15px; top: 250px; right: auto; bottom: auto; transform: none; }
+    #galBtn:hover, #dateBtn:hover, #dadBtn:hover { transform: translateY(-2px); }
+
+    /* رادیو (پایین سمت چپ) */
     #radioPlayer { 
-      bottom: 20px; 
-      left: 50%; 
-      transform: translateX(-50%); 
-      padding: 5px 10px; 
-      gap: 5px; 
-      width: 35%; 
-      justify-content: center;
+      bottom: 15px; left: 15px; right: auto;
+      padding: 6px 12px; gap: 8px; width: auto; 
+      transform: none;
     }
-    #radioPlayer .track-info { font-size: 12px; min-width: auto; display: none; } /* اسم آهنگ توی گوشی مخفی میشه تا جا باز بشه */
-    #radioPlayer .play-pause-btn { width: 30px; height: 30px; font-size: 14px; }
-    #radioPlayer input[type=range] { width: 50px; }
-    
-    /* تنظیمات داخلی صفحات */
-    #galleryTitle { font-size: 24px; top: 10px; }
+    #radioPlayer .track-info { display: none; } /* اسم آهنگ حذف میشه تا جا باز بشه */
+    #radioPlayer .play-pause-btn { width: 32px; height: 32px; font-size: 16px; }
+    #radioPlayer input[type=range] { width: 60px; }
+
+    /* شمارنده (پایین سمت راست) */
+    #countdownContainer {
+      bottom: 15px; right: 15px; top: auto; left: auto;
+      padding: 6px 12px; width: auto;
+    }
+    #countdownContainer .title { font-size: 11px; }
+    #countdownContainer .timer { font-size: 15px; display: flex; flex-direction: column; gap: 2px; }
+
+    /* تنظیمات داخل صفحات */
     #poemContainer { padding: 15px; }
-    #poemContainer h2 { font-size: 28px; }
-    .poem-line { font-size: 14px; gap: 10px; flex-direction: column; text-align: center; }
-    .history-row { font-size: 14px; }
+    #poemContainer h2 { font-size: 26px; }
+    .poem-line { font-size: 14px; gap: 5px; flex-direction: column; align-items: center; }
     #historyHeader { font-size: 24px; padding: 15px; }
+    .history-row { font-size: 14px; }
+    #galleryTitle { font-size: 26px; top: 10px; }
     #closeBtn { top: 10px; left: 10px; padding: 8px 15px; font-size: 14px; }
   }
 </style>
@@ -207,11 +202,6 @@
 </video>
 <div id="overlay"></div>
 
-<div id="countdownContainer">
-  <div class="title">⏳ تا روز پدر</div>
-  <div class="timer" id="countdownTimer">در حال محاسبه...</div>
-</div>
-
 <div id="topText">
   <span id="typingText"></span><span class="cursor"></span>
 </div>
@@ -220,16 +210,19 @@
   <span>🏆</span> بهترین پدر دنیا
 </div>
 
-<!-- دکمه‌ها -->
-<button id="dadBtn" class="btn">💼 من برای ددیم ساختم</button>
 <button id="galBtn" class="btn">📸 گالری</button>
 <button id="dateBtn" class="btn">📅 تاریخ روز پدر</button>
+<button id="dadBtn" class="btn">💼 من برای ددیم ساختم</button>
 
-<!-- رادیو ددی -->
 <div id="radioPlayer">
   <button class="play-pause-btn" id="playPauseBtn">⏸</button>
   <div class="track-info" id="trackName">آهنگ ۱</div>
   <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.4">
+</div>
+
+<div id="countdownContainer">
+  <div class="title">⏳ تا روز پدر</div>
+  <div class="timer" id="countdownTimer">در حال محاسبه...</div>
 </div>
 
 <div id="poemPage">
@@ -282,7 +275,7 @@
 <audio id="dadSong" src="./dady.m4a" loop></audio>
 
 <script>
-  // اسکریپت‌ها بدون تغییر، دقیقاً مثل نسخه قبلی
+  // (کدهای جاوا اسکریپت بدون تغییر از نسخه قبلی)
   const bgVideo = document.getElementById('bgVideo');
   const startOverlay = document.getElementById('startOverlay');
   const song1 = document.getElementById('song1');
