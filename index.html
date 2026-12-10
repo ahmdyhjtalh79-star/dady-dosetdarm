@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>روز پدر مبارک ❤️</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { 
+    background: #0a0a0a; 
+    color: #e0e0e0; 
+    font-family: 'Vazirmatn', Tahoma, sans-serif; 
+    overflow: hidden; 
+    height: 100vh; 
+  }
+
+  /* ===== ویدیو پس‌زمینه ===== */
+  #bgVideo {
+    position: fixed; top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    object-fit: cover; z-index: -2;
+    filter: brightness(0.9) contrast(1.05);
+  }
+  
+  #overlay {
+    position: fixed; top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: linear-gradient(135deg, rgba(0,0,0,0.4), rgba(10,15,20,0.5)); 
+    z-index: -1;
+  }
+
+  /* ===== لایه شروع ===== */
+  #startOverlay {
+    position: fixed; top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(5,5,5,0.95);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 100; cursor: pointer; transition: opacity 0.5s;
+  }
+  #startOverlay.hidden { opacity: 0; pointer-events: none; }
+  #startOverlay h1 { 
+    color: #d4af37; 
+    font-family: 'B Titr', 'Vazirmatn', Tahoma, sans-serif; 
+    font-size: 65px; 
+    text-shadow: 0 0 30px rgba(212, 175, 55, 0.4); 
+    margin-bottom: 20px; 
+    letter-spacing: 2px;
+  }
+  #startOverlay p { font-size: 22px; color: #a0a0a0; font-weight: bold; letter-spacing: 1px; }
+
+  /* ===== شمارنده معکوس ===== */
+  #countdownContainer {
+    position: fixed; top: 20px; right: 20px;
+    background: rgba(15, 15, 15, 0.85); backdrop-filter: blur(10px);
+    border: 1px solid #d4af37; border-radius: 10px;
+    padding: 10px 20px; z-index: 15;
+    font-family: 'B Titr', Tahoma; text-align: center;
+  }
+  #countdownContainer .title { font-size: 14px; color: #d4af37; margin-bottom: 5px; }
+  #countdownContainer .timer { font-size: 24px; color: #fff; direction: ltr; }
+  #countdownContainer .timer span { margin: 0 2px; }
+
+  /* ===== متن بالای صفحه ===== */
+  #topText {
+    position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+    font-family: 'B Titr', 'Vazirmatn', Tahoma, sans-serif;
+    font-size: 55px; font-weight: bold; color: #ffffff;
+    text-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+    z-index: 10; letter-spacing: 2px; white-space: nowrap;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #topText .cursor {
+    display: inline-block; width: 4px; height: 1em; background: #d4af37;
+    margin-right: 8px; animation: blink 0.8s infinite; vertical-align: middle;
+  }
+  @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+
+  /* ===== مدال افتخار ===== */
+  #badgeContainer {
+    position: fixed; top: 100px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #d4af37, #b8860b);
+    color: #000; padding: 8px 25px; border-radius: 50px;
+    font-family: 'B Titr', Tahoma; font-size: 20px;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.6); z-index: 10;
+    animation: pulseGold 2s infinite;
+  }
+  #badgeContainer span { margin-right: 10px; font-size: 24px; }
+  @keyframes pulseGold {
+    0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); transform: translateX(-50%) scale(1); }
+    50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.8); transform: translateX(-50%) scale(1.05); }
+  }
+
+  /* ===== دکمه‌ها ===== */
+  .btn {
+    position: fixed; bottom: 100px;
+    padding: 15px 40px; font-size: 20px; font-family: 'Vazirmatn', Tahoma; font-weight: bold;
+    color: #e0e0e0; background: linear-gradient(135deg, #1a1a1a, #333333);
+    border: 2px solid #555; border-radius: 10px; cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.8); transition: all 0.3s; z-index: 20;
+  }
+  .btn:hover { 
+    background: linear-gradient(135deg, #333333, #555555); 
+    color: #d4af37; border-color: #d4af37; transform: translateY(-3px);
+  }
+  #dadBtn { left: 50%; transform: translateX(-50%); }
+  #dadBtn:hover { transform: translateX(-50%) translateY(-3px); }
+  #galBtn { left: 30px; bottom: 40px; }
+  #dateBtn { right: 30px; bottom: 100px; }
+
+  /* ===== رادیو ددی ===== */
+  #radioPlayer {
+    position: fixed; bottom: 40px; right: 30px;
+    background: rgba(15, 15, 15, 0.9); backdrop-filter: blur(10px);
+    border: 1px solid #444; border-radius: 15px;
+    padding: 10px 20px; display: flex; align-items: center; gap: 15px;
+    z-index: 25; box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+  }
+  #radioPlayer .play-pause-btn {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: #d4af37; color: #000; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; transition: all 0.2s;
+  }
+  #radioPlayer .play-pause-btn:hover { background: #ffd700; transform: scale(1.1); }
+  #radioPlayer .track-info { font-size: 16px; font-weight: bold; color: #e0e0e0; min-width: 100px; }
+  #radioPlayer input[type=range] { width: 100px; accent-color: #d4af37; cursor: pointer; }
+
+  /* ===== کاغذرنگی ===== */
+  .confetti {
+    position: fixed; width: 10px; height: 10px;
+    z-index: 999; pointer-events: none; top: -20px; border-radius: 50%;
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ===== پنجره شعر ===== */
+  #poemPage {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 15; padding: 20px; background: rgba(0,0,0,0.85);
+  }
+  #poemPage.active { display: flex; }
+  #poemContainer {
+    background: rgba(15, 15, 15, 0.95); backdrop-filter: blur(10px);
+    border: 2px solid #444; border-radius: 15px;
+    padding: 30px 40px; max-width: 900px; width: 100%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
+    max-height: 85vh; overflow-y: auto;
+  }
+  #poemContainer h2 { color: #d4af37; text-align: center; font-family: 'B Titr', Tahoma; font-size: 40px; margin-bottom: 20px; }
+  .poem-line { display: flex; justify-content: space-between; gap: 30px; color: #e0e0e0; font-size: 20px; font-weight: bold; padding: 10px 15px; margin: 5px 0; border-radius: 8px; }
+  .poem-line span { flex: 1; text-align: center; }
+  .poem-line .clap { color: #c0c0c0; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+  .poem-highlight span { color: #d4af37 !important; font-size: 1.3em; text-align: center !important; text-shadow: 0 0 15px rgba(212, 175, 55, 0.5) !important; }
+
+  /* ===== پنجره گالری ===== */
+  #galleryPage {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 15; padding: 80px 20px 40px 20px; background: rgba(0,0,0,0.9);
+  }
+  #galleryPage.active { display: flex; }
+  #galleryTitle { position: absolute; top: 20px; color: #d4af37; font-family: 'B Titr', Tahoma; font-size: 40px; }
+  #sliderWrap { 
+    position: relative; width: min(90vw, 900px); height: min(70vh, 600px); 
+    display: flex; align-items: center; justify-content: center; 
+    background: #111; border: 2px solid #444; border-radius: 12px; overflow: hidden; 
+  }
+  .slide-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 1s ease-in-out; }
+  .slide-img.active { opacity: 1; }
+  .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 50px; height: 50px; border-radius: 8px; border: 1px solid #555; background: rgba(0,0,0,0.8); color: #ccc; font-size: 30px; cursor: pointer; z-index: 5; }
+  #prevBtn { right: 15px; } #nextBtn { left: 15px; }
+  #counter { position: absolute; bottom: 15px; background: rgba(0,0,0,0.8); color: #bbb; padding: 5px 20px; border-radius: 5px; font-size: 16px; font-weight: bold; }
+
+  /* ===== پنجره تاریخ ===== */
+  #historyPage {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 15; padding: 20px; background: rgba(0,0,0,0.85);
+  }
+  #historyPage.active { display: flex; }
+  #historyContainer {
+    background: #fff; color: #333; border-radius: 15px; overflow: hidden;
+    max-width: 800px; width: 100%; box-shadow: 0 15px 50px rgba(0,0,0,0.9);
+  }
+  #historyHeader {
+    background: #c0392b; color: #fff; padding: 20px; text-align: center;
+    font-family: 'B Titr', Tahoma; font-size: 32px;
+  }
+  #historyBody { padding: 30px; background: #f9f9f9; }
+  .history-row {
+    display: flex; justify-content: space-between; padding: 12px 0;
+    border-bottom: 1px solid #ddd; font-size: 18px;
+  }
+  .history-row:last-child { border-bottom: none; }
+  .history-row .label { font-weight: bold; color: #555; }
+  .history-row .value { color: #000; font-weight: bold; }
+  .father-day-highlight {
+    background: rgba(192, 57, 43, 0.1);
+    border: 2px dashed #c0392b;
+    border-radius: 10px;
+    margin-top: 15px;
+    padding: 15px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #c0392b;
+  }
+
+  /* ===== دکمه بستن ===== */
+  #closeBtn {
+    position: fixed; top: 20px; left: 20px; padding: 10px 25px; font-size: 18px; font-weight: bold;
+    color: #fff; background: #222; border: 1px solid #555; border-radius: 8px;
+    cursor: pointer; z-index: 30; display: none;
+  }
+  #closeBtn.active { display: block; }
+
+  /* ===== ریسپانسیو ===== */
+  @media (max-width: 768px) {
+    #topText { font-size: 35px; top: 15px; }
+    #startOverlay h1 { font-size: 45px; }
+    #badgeContainer { font-size: 16px; padding: 6px 15px; top: 70px; }
+    #badgeContainer span { font-size: 18px; }
+    #countdownContainer { top: 10px; right: 10px; padding: 5px 10px; }
+    #countdownContainer .timer { font-size: 18px; }
+    .btn { padding: 12px 25px; font-size: 16px; bottom: 80px; }
+    #galBtn { left: 15px; bottom: 20px; }
+    #dateBtn { right: 15px; bottom: 80px; }
+    #radioPlayer { bottom: 20px; right: 15px; padding: 8px 15px; gap: 10px; }
+    #radioPlayer .track-info { font-size: 14px; min-width: 70px; }
+    #radioPlayer input[type=range] { width: 60px; }
+    #poemContainer { padding: 15px; }
+    .poem-line { font-size: 16px; gap: 10px; }
+    #poemContainer h2 { font-size: 28px; }
+    #galleryTitle { font-size: 28px; }
+    #historyHeader { font-size: 24px; }
+    .history-row { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- لایه شروع -->
+<div id="startOverlay">
+  <h1>روز پدر مبارک</h1>
+  <p>برای شروع کلیک کنید</p>
+</div>
+
+<!-- ویدیو -->
+<video id="bgVideo" muted loop playsinline preload="auto">
+  <source src="./bobo.mp4" type="video/mp4">
+</video>
+<div id="overlay"></div>
+
+<!-- شمارنده معکوس -->
+<div id="countdownContainer">
+  <div class="title">⏳ تا روز پدر</div>
+  <div class="timer" id="countdownTimer">در حال محاسبه...</div>
+</div>
+
+<!-- متن بالای صفحه -->
+<div id="topText">
+  <span id="typingText"></span><span class="cursor"></span>
+</div>
+
+<!-- مدال افتخار -->
+<div id="badgeContainer">
+  <span>🏆</span> بهترین پدر دنیا
+</div>
+
+<!-- دکمه‌ها -->
+<button id="dadBtn" class="btn">💼 من برای ددیم ساختم</button>
+<button id="galBtn" class="btn">📸 گالری</button>
+<button id="dateBtn" class="btn">📅 تاریخ روز پدر</button>
+
+<!-- رادیو ددی -->
+<div id="radioPlayer">
+  <button class="play-pause-btn" id="playPauseBtn">⏸</button>
+  <div class="track-info" id="trackName">آهنگ ۱</div>
+  <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.4">
+</div>
+
+<!-- پنجره شعر -->
+<div id="poemPage">
+  <div id="poemContainer">
+    <h2>ددی منه</h2>
+    <div class="poem-line"><span>ددی منه ددی منه</span><span>ددی منه ددی منه</span></div>
+    <div class="poem-line"><span>میگوزه خیلی!</span><span>می‌چوسه خیلی!</span></div>
+    <div class="poem-line"><span>شعر خیلی میگه!</span><span>حافظ، سعدی، فردوسی!</span></div>
+    <div class="poem-line"><span>نونمو میده!</span><span>نونمو میده!</span></div>
+    <div class="poem-line"><span>پول تو جیبیمو میده</span><span>پول تو جیبیمو میده</span></div>
+    <div class="poem-line"><span>دست دست</span><span class="clap">دست دست 👏</span></div>
+    <div class="poem-line"><span>خیلی مهربونه</span><span>خیلی مشفوله</span></div>
+    <div class="poem-line"><span>به من کمک میکنه</span><span>برای من پس انداز میکنه</span></div>
+    <div class="poem-line"><span>به من کادو میده</span><span>همیشه نگرانمه!</span></div>
+    <div class="poem-line poem-highlight"><span>این ددی منه</span><span>این حجت منه!!!</span></div>
+  </div>
+</div>
+
+<!-- پنجره گالری -->
+<div id="galleryPage">
+  <h2 id="galleryTitle">گالری تصاویر</h2>
+  <div id="sliderWrap">
+    <div id="slidesContainer"></div>
+    <button class="nav-btn" id="prevBtn">‹</button>
+    <button class="nav-btn" id="nextBtn">›</button>
+    <div id="counter">1 / 10</div>
+  </div>
+</div>
+
+<!-- پنجره تاریخ -->
+<div id="historyPage">
+  <div id="historyContainer">
+    <div id="historyHeader">📜 تاریخچه روز پدر</div>
+    <div id="historyBody">
+      <div class="history-row"><span class="label">مناسبت:</span><span class="value">روز پدر و روز مرد</span></div>
+      <div class="history-row"><span class="label">تاریخ شمسی:</span><span class="value">چهارشنبه ۲ دی ۱۴۰۵</span></div>
+      <div class="history-row"><span class="label">تاریخ قمری:</span><span class="value">۱۳ رجب ۱۴۴۸</span></div>
+      <div class="history-row"><span class="label">تاریخ میلادی:</span><span class="value">۲۳ دسامبر ۲۰۲۶</span></div>
+      <div class="history-row"><span class="label">علت نامگذاری:</span><span class="value">سالروز ولادت حضرت علی (ع)</span></div>
+      <div class="father-day-highlight">
+        ✨ روز پدر در تقویم ایران: ۲ دی (ماه دی) ✨
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="closeBtn">✖ بستن</button>
+
+<!-- آهنگ‌ها (اسم‌های انگلیسی جدید) -->
+<audio id="song1" src="./dady1.mp3"></audio>
+<audio id="song2" src="./dady2.mp3"></audio>
+<audio id="song3" src="./dady3.mp3"></audio>
+<audio id="dadSong" src="./dady.m4a" loop></audio>
+
+<script>
+  const bgVideo = document.getElementById('bgVideo');
+  const startOverlay = document.getElementById('startOverlay');
+  const song1 = document.getElementById('song1');
+  const song2 = document.getElementById('song2');
+  const song3 = document.getElementById('song3');
+  const dadSong = document.getElementById('dadSong');
+
+  // ===== شمارنده معکوس =====
+  const targetDate = new Date('December 23, 2026 00:00:00').getTime();
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance < 0) {
+      document.getElementById('countdownTimer').innerHTML = "🎉 امروز روز پدره! 🎉";
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById('countdownTimer').innerHTML = 
+      `<span>${days}</span> روز <span>${hours}</span> ساعت <span>${minutes}</span> دقیقه <span>${seconds}</span> ثانیه`;
+  }
+
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // ===== تایپ لوپی =====
+  const typingText = document.getElementById('typingText');
+  const messages = ['دوست دارم ددی', 'روزت مبارک ددی'];
+  let msgIndex = 0, charIndex = 0, isDeleting = false, typingTimer = null;
+
+  function typeLoop() {
+    const currentMsg = messages[msgIndex];
+    if (!isDeleting) {
+      charIndex++;
+      typingText.textContent = currentMsg.substring(0, charIndex);
+      if (charIndex >= currentMsg.length) { isDeleting = true; typingTimer = setTimeout(typeLoop, 2000); return; }
+      typingTimer = setTimeout(typeLoop, 150);
+    } else {
+      charIndex--;
+      typingText.textContent = currentMsg.substring(0, charIndex);
+      if (charIndex <= 0) { isDeleting = false; msgIndex = (msgIndex + 1) % messages.length; typingTimer = setTimeout(typeLoop, 500); return; }
+      typingTimer = setTimeout(typeLoop, 70);
+    }
+  }
+  typeLoop();
+
+  // ===== رادیو =====
+  const playPauseBtn = document.getElementById('playPauseBtn');
+  const trackName = document.getElementById('trackName');
+  const volumeSlider = document.getElementById('volumeSlider');
+  let isPlaying = true;
+
+  bgVideo.addEventListener('playing', () => console.log('✅ ویدیو پخش شد'));
+  bgVideo.addEventListener('error', (e) => console.error('❌ خطای ویدیو:', e));
+
+  startOverlay.addEventListener('click', () => {
+    bgVideo.play().catch(e => console.log(e));
+    bgSongs[0].play().catch(e => console.log(e));
+    startOverlay.classList.add('hidden');
+    createConfetti();
+  });
+
+  const dadBtn = document.getElementById('dadBtn');
+  const galBtn = document.getElementById('galBtn');
+  const dateBtn = document.getElementById('dateBtn');
+  const poemPage = document.getElementById('poemPage');
+  const galleryPage = document.getElementById('galleryPage');
+  const historyPage = document.getElementById('historyPage');
+  const closeBtn = document.getElementById('closeBtn');
+  const topText = document.getElementById('topText');
+  const badgeContainer = document.getElementById('badgeContainer');
+  const radioPlayer = document.getElementById('radioPlayer');
+  const countdownContainer = document.getElementById('countdownContainer');
+
+  let isPoemOpen = false, isGalleryOpen = false, isHistoryOpen = false;
+  let bgIndex = 0;
+  const bgSongs = [song1, song2, song3];
+  const songNames = ['آهنگ ۱', 'آهنگ ۲', 'آهنگ ۳'];
+
+  bgSongs.forEach(s => s.volume = 0.4);
+
+  playPauseBtn.addEventListener('click', () => {
+    if (isPoemOpen) return;
+    if (isPlaying) {
+      bgSongs[bgIndex].pause();
+      playPauseBtn.textContent = '▶';
+    } else {
+      bgSongs[bgIndex].play();
+      playPauseBtn.textContent = '⏸';
+    }
+    isPlaying = !isPlaying;
+  });
+
+  volumeSlider.addEventListener('input', (e) => {
+    const val = parseFloat(e.target.value);
+    bgSongs.forEach(s => s.volume = val);
+    dadSong.volume = val;
+  });
+
+  function updateTrackName(index) { trackName.textContent = songNames[index]; }
+  updateTrackName(0);
+
+  bgSongs.forEach(function (song, index) {
+    song.addEventListener('ended', function () {
+      if (isPoemOpen) return;
+      bgIndex = (bgIndex + 1) % bgSongs.length;
+      updateTrackName(bgIndex);
+      bgSongs[bgIndex].currentTime = 0;
+      if (isPlaying) bgSongs[bgIndex].play().catch(e => console.log(e));
+    });
+  });
+
+  dadBtn.addEventListener('click', function () {
+    isPoemOpen = true;
+    bgSongs.forEach(s => s.pause());
+    dadSong.currentTime = 0; dadSong.play().catch(e => console.log(e));
+    poemPage.classList.add('active'); closeBtn.classList.add('active');
+    dadBtn.style.display = 'none'; galBtn.style.display = 'none'; dateBtn.style.display = 'none'; topText.style.display = 'none'; badgeContainer.style.display = 'none'; radioPlayer.style.display = 'none'; countdownContainer.style.display = 'none';
+    createConfetti();
+  });
+
+  galBtn.addEventListener('click', function () {
+    isGalleryOpen = true;
+    galleryPage.classList.add('active'); closeBtn.classList.add('active');
+    dadBtn.style.display = 'none'; galBtn.style.display = 'none'; dateBtn.style.display = 'none'; topText.style.display = 'none'; badgeContainer.style.display = 'none'; radioPlayer.style.display = 'none'; countdownContainer.style.display = 'none';
+    goToSlide(0); startAutoSlide();
+    createConfetti();
+  });
+
+  dateBtn.addEventListener('click', function () {
+    isHistoryOpen = true;
+    historyPage.classList.add('active'); closeBtn.classList.add('active');
+    dadBtn.style.display = 'none'; galBtn.style.display = 'none'; dateBtn.style.display = 'none'; topText.style.display = 'none'; badgeContainer.style.display = 'none'; radioPlayer.style.display = 'none'; countdownContainer.style.display = 'none';
+    createConfetti();
+  });
+
+  const TOTAL_IMAGES = 10;
+  const slidesContainer = document.getElementById('slidesContainer');
+  const counter = document.getElementById('counter');
+  let currentSlide = 0, autoSlideTimer = null;
+  const slides = [];
+  
+  // اسم عکس‌ها با مسیرهای نسبی و انگلیسی
+  const IMG_NAMES = ['./dady6.jpg','./dady7.jpg','./dady8.jpg','./dady9.jpg','./dady10.jpg','./dady11.jpg','./dady12.jpg','./dady13.jpg','./dady14.jpg','./dady15.jpg'];
+
+  for (let i = 0; i < TOTAL_IMAGES; i++) {
+    const img = document.createElement('img');
+    img.className = 'slide-img' + (i === 0 ? ' active' : '');
+    img.src = IMG_NAMES[i];
+    slidesContainer.appendChild(img);
+    slides.push(img);
+  }
+
+  function goToSlide(index) {
+    if (index < 0) index = TOTAL_IMAGES - 1;
+    if (index >= TOTAL_IMAGES) index = 0;
+    slides[currentSlide].classList.remove('active');
+    currentSlide = index;
+    slides[currentSlide].classList.add('active');
+    counter.textContent = (currentSlide + 1) + ' / ' + TOTAL_IMAGES;
+  }
+
+  function nextSlide() { goToSlide(currentSlide + 1); }
+  function prevSlide() { goToSlide(currentSlide - 1); }
+  function startAutoSlide() { stopAutoSlide(); autoSlideTimer = setInterval(nextSlide, 5000); }
+  function stopAutoSlide() { if (autoSlideTimer) { clearInterval(autoSlideTimer); autoSlideTimer = null; } }
+  function resetAutoSlide() { if (isGalleryOpen) startAutoSlide(); }
+
+  document.getElementById('prevBtn').addEventListener('click', function () { prevSlide(); resetAutoSlide(); });
+  document.getElementById('nextBtn').addEventListener('click', function () { nextSlide(); resetAutoSlide(); });
+
+  function closeEverything() {
+    if (isPoemOpen) { isPoemOpen = false; dadSong.pause(); dadSong.currentTime = 0; poemPage.classList.remove('active'); }
+    if (isGalleryOpen) { isGalleryOpen = false; stopAutoSlide(); galleryPage.classList.remove('active'); }
+    if (isHistoryOpen) { isHistoryOpen = false; historyPage.classList.remove('active'); }
+    closeBtn.classList.remove('active');
+    dadBtn.style.display = 'block'; galBtn.style.display = 'block'; dateBtn.style.display = 'block'; topText.style.display = 'flex'; badgeContainer.style.display = 'flex'; radioPlayer.style.display = 'flex'; countdownContainer.style.display = 'block';
+    if (!isPoemOpen) { bgSongs[bgIndex].play().catch(e => console.log(e)); }
+  }
+  closeBtn.addEventListener('click', closeEverything);
+
+  function createConfetti() {
+    const colors = ['#d4af37', '#ffd700', '#ffffff', '#c0c0c0', '#f4a460'];
+    const confettiCount = 60;
+    for (let i = 0; i < confettiCount; i++) {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.width = Math.random() * 10 + 5 + 'px';
+      confetti.style.height = confetti.style.width;
+      if (Math.random() > 0.5) confetti.style.borderRadius = '0';
+      const duration = Math.random() * 2 + 2;
+      confetti.style.animation = `fall ${duration}s linear forwards`;
+      document.body.appendChild(confetti);
+      setTimeout(() => { confetti.remove(); }, duration * 1000);
+    }
+  }
+
+</script>
+</body>
+</html>
